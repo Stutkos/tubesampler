@@ -1,3 +1,46 @@
-build/
-.vs/
-*.user
+name: build-windows
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -B build -A x64
+
+      - name: Build VST3 + Standalone
+        run: cmake --build build --config Release --target TubeSampler_VST3 TubeSampler_Standalone --parallel
+
+      - name: Package
+        shell: pwsh
+        run: |
+          $out = "TubeSampler-win64"
+          New-Item -ItemType Directory $out | Out-Null
+          Copy-Item -Recurse "build/TubeSampler_artefacts/Release/VST3/TubeSampler.vst3" $out
+          Copy-Item "build/TubeSampler_artefacts/Release/Standalone/TubeSampler.exe" $out
+          Copy-Item "installer/KUR.bat", "installer/BENIOKU.txt" $out
+          Compress-Archive -Path "$out/*" -DestinationPath "$out.zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TubeSampler-win64
+          path: TubeSampler-win64.zip
+
+      - name: Publish "latest" release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest TubeSampler-win64.zip \
+            --target "${{ github.sha }}" \
+            --title "TubeSampler (build ${{ github.run_number }})" \
