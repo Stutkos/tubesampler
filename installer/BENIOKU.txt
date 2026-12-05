@@ -1,0 +1,19 @@
+TUBESAMPLER VST3 - kurulum
+==========================
+1) FL Studio'yu kapat.
+2) KUR.bat'a cift tikla (yonetici izni ister) -> plugin VST3 klasorune kopyalanir.
+3) FL Studio: Options > Manage plugins > Find installed plugins
+4) Mixer'da Master'a (ya da bos bir insert'e) TubeSampler'i ekle.
+
+Ilk kullanim: ilk linki yapistirinca yt-dlp, ffmpeg ve deno otomatik iner
+(~200 MB, sadece bir kere). Sonraki indirmeler hizlidir.
+
+- Onizleme sesi FL mixer'indan gelir. Ses gelmiyorsa pluginin
+  "Smart disable" ozelligini kapat.
+- Dalgaya tikla = atla, surukle = alan sec, cift tikla = secimi kaldir
+- space = oynat/durdur, ctrl+z = geri al
+- "drag sample into fl studio" kutusunu tut, playlist / channel rack'e birak
+- Dosyalar: Muzik\TubeSampler\library   (duzenlenmisler: library\_edits)
+- YouTube calismazsa: settings > update yt-dlp
+
+TubeSampler.exe = FL olmadan da calisan bagimsiz surum.
